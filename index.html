@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Game Fruit - Match 3</title>
+		<link rel="stylesheet" href="styles.css">
+	</head>
+	<body>
+		<header class="topbar">
+			<div class="left">Moves: <span id="moves">30</span></div>
+			<div class="center">Score: <span id="score">0</span></div>
+			<div class="right">
+				<button id="restart">Restart</button>
+			</div>
+		</header>
+			<div id="status" class="status" aria-live="polite"></div>
+
+		<main>
+			<section class="panel">
+				<div id="board" class="board" aria-label="Game board"></div>
+			</section>
+			<section class="hud">
+				<div>Target: <strong id="target">Collect matches</strong></div>
+			</section>
+		</main>
+
+		<footer class="footer">Made with ❤️ — match 3 demo (emoji)
+		</footer>
+
+		<script src="script.js"></script>
+	</body>
+</html>

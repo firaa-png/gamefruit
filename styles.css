@@ -1,0 +1,23 @@
+/* Basic responsive layout for the match-3 demo */
+:root{
+  --bg:#eaf6d6;
+  --panel:#d6f0b8;
+  --accent:#7cc26d;
+  --tile-size:64px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Segoe UI, Roboto, sans-serif;background:var(--bg);color:#263238}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:linear-gradient(#ffffffcc,#f0fff0cc);border-bottom:1px solid #d6e6d0}
+.topbar .center{font-weight:700}
+button{background:var(--accent);border:0;color:white;padding:8px 12px;border-radius:8px;cursor:pointer}
+main{display:flex;flex-direction:column;align-items:center;padding:18px}
+.panel{background:var(--panel);padding:16px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+.board{display:grid;gap:6px;grid-template-columns:repeat(6, var(--tile-size));grid-auto-rows:var(--tile-size);}
+.tile{width:var(--tile-size);height:var(--tile-size);display:flex;align-items:center;justify-content:center;font-size:32px;background:white;border-radius:10px;box-shadow:0 3px 6px rgba(0,0,0,0.08);user-select:none;cursor:pointer;transition:transform .12s ease, box-shadow .12s ease}
+.tile.dragging{transform:scale(1.05);box-shadow:0 8px 18px rgba(0,0,0,0.16)}
+.tile.match{animation:matchFlash .45s ease}
+@keyframes matchFlash{0%{transform:scale(1)}50%{transform:scale(1.14)}100%{transform:scale(1)}}
+.hud{margin-top:12px;color:#345}
+.footer{margin-top:14px;font-size:12px;opacity:.8}
+.status{max-width:640px;margin:8px auto 0;padding:8px 12px;border-radius:8px;background:#fff;border:1px solid #e0f0d8;color:#234;box-shadow:0 3px 8px rgba(0,0,0,0.04)}
+@media (max-width:520px){:root{--tile-size:48px} .board{gap:4px}}
